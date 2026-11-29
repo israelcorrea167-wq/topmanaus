@@ -299,34 +299,98 @@ w.dataset.requires_initialization="false";
             s.onload = function(){ runQueue(); };  
         }  
         document.getElementsByTagName('head')[0].appendChild(s);  function runQueue() {  
-        mytuner_scripts["player-v1.js_queue"].forEach(function(func) {  
-            func();  
-        });  
-    }  
-    mytuner_scripts["player-v1.js_queue"].push(function(){mytuner_scripts["player-v1.js"]("wqZfw5/DmsOjX2JCNsOmX2XDgFHDgsOrw7N+PXco")});  
-} else {  
-    let widget = document.getElementById("wqZfw5/DmsOjX2JCNsOmX2XDgFHDgsOrw7N+PXco");  
-    if (widget && widget.dataset.requires_initialization === "true") {  
-        if (mytuner_scripts["player-v1.js-imported"]) {  
-            mytuner_scripts["player-v1.js"]("wqZfw5/DmsOjX2JCNsOmX2XDgFHDgsOrw7N+PXco");  
-            widget.dataset.requires_initialization = "false";  
-        } else {  
-            mytuner_scripts["player-v1.js_queue"].push(function(){  
-                mytuner_scripts["player-v1.js"]("wqZfw5/DmsOjX2JCNsOmX2XDgFHDgsOrw7N+PXco");  
-                widget.dataset.requires_initialization = "false";  
-            });  
-        }  
-    }  
-}</script><script>  
-var mytuner_scripts = mytuner_scripts || {};  
-if (mytuner_scripts["widget-player-v1.js-imported"] == undefined) {  
-    mytuner_scripts["widget-player-v1.js-imported"] = false;  
-    var s = document.createElement("script");  
-    s.type = "text/javascript";  
-    s.src = "https://mytuner-radio.com/static/js/widgets/widget-player-v1.js";  
-    s.defer = true;  
-    document.getElementsByTagName('head')[0].appendChild(s);  
-}</script></div>
+
+<section class="station">
+  <div class="station-head">
+    <div class="kicker">REGGAE</div>
+    <h3>Rádio Marley</h3>
+  </div>
+
+  <div class="station-body">
+    <p>Reggae e músicas da família Marley.</p>
+
+    <div
+      id="wqZfw5/DmsOjX2JCNsOmX2XDgFHDgsOrw7N+PXco"
+      class="mytuner-widget"
+      data-target="489967"
+      data-requires_initialization="true"
+      data-autoplay="false"
+      data-hidehistory="false"
+      style="width:100%;max-width:100%;overflow:hidden;max-height:500px;border:1px solid #817f80;border-radius:6px">
+
+      <div
+        id="wqZfw5/DmsOjX2JCNsOmX2XDgFHDgsOrw7N+PXcotop-bar"
+        style="background:#f9f0f0;height:75px;width:100%;padding:5px;line-height:65px">
+
+        <div
+          id="wqZfw5/DmsOjX2JCNsOmX2XDgFHDgsOrw7N+PXcoplay-button"
+          class="main-play-button disabled"
+          data-id="wqZfw5/DmsOjX2JCNsOmX2XDgFHDgsOrw7N+PXco">
+          <div class="play-image"></div>
+        </div>
+
+        <a class="player-radio-link"
+          href="https://mytuner-radio.com/pt/radio/radio-marley-489967/"
+          target="_blank" rel="noopener"
+          style="height:100%;display:inline-block;line-height:65px">
+
+          <img
+            src="https://static2.mytuner.mobi/media/tvos_radios/967/radio-marley.15738c61.png"
+            alt="Rádio Marley"
+            style="float:left;height:74px;margin-top:-5px">
+
+          <span class="player-radio-name"
+            style="margin-left:10px;color:#3d3d3d;font-weight:bold;font-size:20px;float:left">
+            Rádio Marley
+          </span>
+        </a>
+
+        <a class="player-mytuner-logo"
+          href="https://mytuner-radio.com"
+          target="_blank" rel="noopener">
+          <img
+            src="https://mytuner-radio.com/static/icons/widgets/MyTuner_Logo/MyTunerLogo_Normal.png"
+            alt="MyTuner"
+            style="height:36px;width:84px">
+        </a>
+      </div>
+
+      <ul
+        id="wqZfw5/DmsOjX2JCNsOmX2XDgFHDgsOrw7N+PXcosong-history"
+        data-border="1"
+        data-bordercolor="#817f80"
+        style="width:100%;background:#eee;max-height:415px;padding:0;margin:0;overflow-y:scroll">
+      </ul>
+    </div>
+
+    <script>
+    (function(){
+      var id = "wqZfw5/DmsOjX2JCNsOmX2XDgFHDgsOrw7N+PXco";
+      var scripts = window.mytuner_scripts =
+        window.mytuner_scripts || {};
+
+      scripts["player-v1.js_queue"] =
+        scripts["player-v1.js_queue"] || [];
+
+      function initialize() {
+        var widget = document.getElementById(id);
+        if (widget && scripts["player-v1.js"]) {
+          scripts["player-v1.js"](id);
+          widget.dataset.requires_initialization = "false";
+        }
+      }
+
+      if (scripts["player-v1.js-imported"] === true) {
+        initialize();
+      } else {
+        scripts["player-v1.js_queue"].push(initialize);
+      }
+    })();
+    </script>
+
+  </div>
+</section>
+
 
 <section class="station">
   <div class="station-head">
