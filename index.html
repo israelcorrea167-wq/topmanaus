@@ -223,13 +223,23 @@ w.dataset.requires_initialization="false";
 </div>
 </section>
 
+
 <section class="station">
   <div class="station-head">
     <div class="kicker">RÁDIO 04 · NU METAL</div>
     <h3>Korn Radio</h3>
   </div>
+
   <div class="station-body">
     <p>Uma estação dedicada à banda Korn.</p>
+
+    <img id="korn-daily-image"
+      alt="Foto da banda Korn"
+      style="width:100%;max-height:300px;object-fit:cover;border-radius:12px;display:block">
+
+    <p id="korn-photo-credit"
+      style="font-size:12px;color:#777"></p>
+
     <audio controls preload="none" style="width:100%">
       <source src="https://stream.pcradio.ru/korn-hi">
       Seu navegador não suporta áudio.
@@ -237,12 +247,39 @@ w.dataset.requires_initialization="false";
   </div>
 </section>
 
-<section class="station">
-  <div class="station-body">
-    <h2 style="margin-top:0">Descobrir músicas</h2>
-    <p>A pesquisa de artistas e músicas será integrada numa próxima atualização.</p>
-  </div>
-</section>
+<script>
+(function(){
+  const photos = [
+    {
+      url:"https://commons.wikimedia.org/wiki/Special:FilePath/Korn_band.JPG?width=1200",
+      credit:'Foto: Rockman — CC BY 3.0',
+      page:"https://commons.wikimedia.org/wiki/File:Korn_band.JPG"
+    },
+    {
+      url:"https://commons.wikimedia.org/wiki/Special:FilePath/Korn.jpg?width=1200",
+      credit:'Foto: Jodo — CC BY-SA 3.0',
+      page:"https://commons.wikimedia.org/wiki/File:Korn.jpg"
+    },
+    {
+      url:"https://commons.wikimedia.org/wiki/Special:FilePath/Korn_-_Rock_im_Park_2022_-_IMG_1069_-_1.jpg?width=1200",
+      credit:'Foto: Fred Gasch — CC BY-SA 4.0',
+      page:"https://commons.wikimedia.org/wiki/File:Korn_-_Rock_im_Park_2022_-_IMG_1069_-_1.jpg"
+    }
+  ];
+
+  const now = new Date();
+  const day = Math.floor(Date.UTC(
+    now.getFullYear(),now.getMonth(),now.getDate()
+  ) / 86400000);
+
+  const photo = photos[((day % photos.length) + photos.length) % photos.length];
+
+  document.getElementById("korn-daily-image").src = photo.url;
+  document.getElementById("korn-photo-credit").innerHTML =
+    '<a href="' + photo.page + '" target="_blank" rel="noopener">' +
+    photo.credit + '</a>';
+})();
+</script>
 
 </main>
 <footer>TOPMANAUS · A rádio que gosta de você!</footer>
