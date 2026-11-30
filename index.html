@@ -74,7 +74,11 @@ if(mytuner_scripts["player-v1.js-imported"]===undefined){
 mytuner_scripts["player-v1.js-imported"]=false;  
 mytuner_scripts["player-v1.js"]=function(){};  
 var s=document.createElement("script");s.type="text/javascript";s.src="https://mytuner-radio.com/static/js/widgets/player-v1.js";s.defer=true;  
-s.onload=function(){mytuner_scripts["player-v1.js_queue"].forEach(function(fn){fn()})};  
+s.onload=function(){
+  mytuner_scripts["player-v1.js-imported"]=true;
+  mytuner_scripts["player-v1.js_queue"].forEach(function(fn){fn()});
+  mytuner_scripts["player-v1.js_queue"]=[];
+};  
 document.head.appendChild(s);  
 mytuner_scripts["player-v1.js_queue"].push(function(){mytuner_scripts["player-v1.js"]("w55lOEPDmsKydWZVU8Oaw5jDiHXCrUcsUnPDpF0=")});  
 }else{  
